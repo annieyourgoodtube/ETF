@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Annie Hsu 馨分析 · 00878 vs 00919</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f5f8fc; --card:#ffffff; --ink:#12355c; --ink2:#3a5779; --muted:#7d8ca1; --muted2:#9fadc0;
+    --line:#e4eaf2; --line2:#d6deea;
+    --a878:#2766b8; --a878bg:#eaf1fb; --a919:#cf8526; --a919bg:#fbf2e3;
+    --green:#2e9e6b; --amber:#c8901f; --red:#d2604a;
+    --serif:'Noto Sans TC',sans-serif; --sans:'Noto Sans TC',sans-serif; --mono:Arial,'Helvetica Neue',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;padding-bottom:46px;}
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px;}
+  header{padding:24px 0 12px;}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--a878);margin-bottom:5px;}
+  .brand{margin-bottom:10px;}
+  .brand .tag{font-size:13.5px;color:var(--muted);margin-bottom:3px;}
+  .brand .me{font-family:var(--sans);font-weight:700;font-size:24px;line-height:1.2;color:var(--a878);letter-spacing:.5px;}
+  .brand .line{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink2);margin-top:4px;}
+  .linebadge{display:inline-flex;align-items:center;gap:7px;background:#06C755;color:#fff;border-radius:11px;padding:7px 13px;margin-top:7px;font-family:var(--mono);font-weight:700;font-size:14px;box-shadow:0 2px 5px rgba(6,199,85,.32);}
+  .linebadge svg{width:19px;height:19px;flex:none;}
+  .linebadge .lb{font-weight:800;letter-spacing:1px;}
+  .linebadge .id{font-weight:700;opacity:.97;}
+  .linebadge .sep{width:1px;height:14px;background:rgba(255,255,255,.5);}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,7.5vw,52px);line-height:1.12;letter-spacing:-.5px;}
+  h1 .a{color:var(--a878);} h1 .b{color:var(--a919);}
+  .sub{margin-top:8px;font-size:clamp(15px,3.6vw,24px);color:var(--muted);line-height:1.45;}
+
+  .tabs{display:flex;gap:7px;margin:16px 0 18px;background:var(--bg);border:none;border-radius:12px;padding:6px 0;position:sticky;top:0;z-index:10;}
+  .tabs button{flex:1;border:2px solid transparent;font-family:var(--sans);font-size:16px;font-weight:800;padding:14px 5px;border-radius:10px;cursor:pointer;transition:all .15s;line-height:1.2;}
+  .tabs button[data-p="p1"]{color:var(--a878);background:var(--a878bg);}
+  .tabs button[data-p="p1"].on{background:var(--a878);color:#fff;box-shadow:0 3px 8px rgba(39,102,184,.4);}
+  .tabs button[data-p="p2"]{color:var(--a919);background:var(--a919bg);}
+  .tabs button[data-p="p2"].on{background:var(--a919);color:#fff;box-shadow:0 3px 8px rgba(207,133,38,.4);}
+  .tabs button[data-p="p3"]{color:#1f8a5b;background:#e6f5ee;}
+  .tabs button[data-p="p3"].on{background:#2e9e6b;color:#fff;box-shadow:0 3px 8px rgba(46,158,107,.4);}
+
+  .panel{display:none;} .panel.on{display:block;}
+  .sec{margin-top:20px;}
+  .sec-h{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:11px;border-bottom:1px solid var(--line2);padding-bottom:7px;}
+
+  .legend{display:flex;gap:16px;font-size:12.5px;margin-bottom:13px;flex-wrap:wrap;align-items:center;}
+  .legend span{display:flex;align-items:center;gap:6px;color:var(--ink2);}
+  .sw{width:11px;height:11px;border-radius:3px;} .sw.a{background:var(--a878);} .sw.b{background:var(--a919);}
+
+  .heads{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .head{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;box-shadow:0 1px 3px rgba(18,53,92,.04);}
+  .head.a{border-top:3px solid var(--a878);} .head.b{border-top:3px solid var(--a919);}
+  .head .code{font-family:var(--mono);font-size:26px;font-weight:700;}
+  .head.a .code{color:var(--a878);} .head.b .code{color:var(--a919);}
+  .head .nm{font-family:var(--serif);font-weight:700;font-size:15px;margin:2px 0 12px;color:var(--ink);}
+  .big{font-family:var(--mono);font-weight:600;font-size:30px;line-height:1;color:var(--ink);}
+  .big small{font-size:13px;color:var(--muted);}
+  .head.a .big{color:var(--a878);} .head.b .big{color:var(--a919);}
+  .head .cap{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4;}
+  .head .freq{position:absolute;top:14px;right:14px;font-size:10px;color:var(--ink2);background:#f0f4f9;border:1px solid var(--line2);border-radius:999px;padding:3px 8px;}
+
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 12px 12px;box-shadow:0 1px 3px rgba(18,53,92,.04);}
+  .bars{display:flex;justify-content:space-around;align-items:flex-end;height:176px;gap:6px;}
+  .grp{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end;}
+  .pair{display:flex;gap:5px;align-items:flex-end;height:100%;width:100%;justify-content:center;}
+  .bar{width:24px;border-radius:4px 4px 0 0;min-height:3px;position:relative;}
+  .bar.a{background:var(--a878);} .bar.b{background:var(--a919);}
+  .bar .val{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--ink);position:absolute;top:-23px;left:50%;transform:translateX(-50%);white-space:nowrap;}
+  .grp .yr{font-family:var(--mono);font-size:11px;color:var(--ink2);} .grp .yr small{color:var(--muted2);}
+
+  .hold{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(18,53,92,.04);}
+  .col.a{border-top:3px solid var(--a878);} .col.b{border-top:3px solid var(--a919);}
+  .col .ct{font-family:var(--mono);font-size:24px;font-weight:700;} .col.a .ct{color:var(--a878);} .col.b .ct{color:var(--a919);}
+  .col .cc{font-size:11px;color:var(--muted);margin-bottom:10px;}
+  ol{list-style:none;counter-reset:h;}
+  ol li{counter-increment:h;font-size:14.5px;padding:7px 0;display:flex;align-items:center;gap:9px;border-bottom:1px dashed var(--line);}
+  ol li:last-child{border-bottom:none;}
+  ol li::before{content:counter(h);font-family:var(--mono);font-size:10px;color:var(--muted2);width:16px;text-align:center;flex:0 0 auto;}
+  ol li.dup{font-weight:700;color:var(--ink);}
+  .tag{font-size:9px;border-radius:4px;padding:1px 5px;margin-left:auto;flex:0 0 auto;background:#eef3f9;color:var(--a878);border:1px solid var(--line2);}
+
+  .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--a878);border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.7;box-shadow:0 1px 3px rgba(18,53,92,.04);}
+  .note b{color:var(--a878);} .note .o{color:var(--a919);}
+  .note ul{margin:4px 0 0;list-style:none;}
+  .note li{padding:5px 0 5px 16px;position:relative;}
+  .note li::before{content:'\25B8';position:absolute;left:0;color:var(--muted2);}
+
+  .picker{display:flex;gap:8px;margin-bottom:4px;}
+  .picker button{flex:1;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:13px 10px;cursor:pointer;text-align:left;transition:all .15s;}
+  .picker button .pc{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--muted);}
+  .picker button .pn{font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:2px;}
+  .picker button.on[data-k="878"]{border-color:var(--a878);background:var(--a878bg);}
+  .picker button.on[data-k="878"] .pc,.picker button.on[data-k="878"] .pn{color:var(--a878);}
+  .picker button.on[data-k="919"]{border-color:var(--a919);background:var(--a919bg);}
+  .picker button.on[data-k="919"] .pc,.picker button.on[data-k="919"] .pn{color:var(--a919);}
+
+  .bigstat{background:var(--card);border:1px solid var(--line);border-top-width:4px;border-radius:16px;padding:26px 20px 22px;text-align:center;box-shadow:0 1px 4px rgba(18,53,92,.05);}
+  .bigstat.a{border-top-color:var(--a878);} .bigstat.b{border-top-color:var(--a919);}
+  .bigstat .num{font-family:var(--mono);font-weight:600;font-size:64px;line-height:.95;letter-spacing:-1px;}
+  .bigstat.a .num{color:var(--a878);} .bigstat.b .num{color:var(--a919);}
+  .bigstat .num .u{font-size:24px;color:var(--muted);margin-left:4px;letter-spacing:0;}
+  .bigstat .cap{font-size:13.5px;color:var(--muted);margin-top:10px;}
+  .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}
+  .mini div .mv{font-family:var(--mono);font-weight:600;font-size:22px;color:var(--ink);}
+  .mini div .ml{font-size:11px;color:var(--muted);margin-top:3px;}
+
+  .tl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 12px 10px;box-shadow:0 1px 3px rgba(18,53,92,.04);}
+  .tl-bars{display:flex;align-items:flex-end;gap:5px;height:150px;overflow-x:auto;padding-bottom:4px;}
+  .q{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;width:40px;}
+  .q .qb{width:26px;min-height:3px;border-radius:4px 4px 0 0;}
+  .q.a .qb{background:var(--a878);} .q.b .qb{background:var(--a919);}
+  .q .qv{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);}
+  .q .ql{font-family:var(--mono);font-size:9.5px;color:var(--muted2);text-align:center;line-height:1.2;}
+
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px;}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;text-align:right;padding:8px;border-bottom:1.5px solid var(--line2);font-weight:500;}
+  th:first-child{text-align:left;}
+  td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);color:var(--ink);}
+  td:first-child{text-align:left;font-family:var(--sans);color:var(--ink2);}
+  tr.yr-sum td{background:#f3f7fc;font-weight:600;border-bottom:1.5px solid var(--line2);}
+  .fill{display:inline-block;min-width:46px;text-align:center;border-radius:5px;padding:3px 7px;font-size:12px;}
+  .fill.f{background:#e6f5ee;color:var(--green);}
+  .fill.m{background:#fcf3e0;color:var(--amber);}
+  .fill.s{background:#fbe9e4;color:var(--red);}
+  .fill.na{color:var(--muted2);}
+
+  /* ===== 版面三 試算 ===== */
+  .inrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+  .inbox{display:block;background:var(--card);border:1.5px solid var(--line2);border-radius:13px;padding:13px 14px;}
+  .inbox.a{border-top:3px solid var(--a878);} .inbox.b{border-top:3px solid var(--a919);}
+  .inbox .il{display:block;font-size:22px;font-weight:700;color:var(--muted);margin-bottom:7px;}
+  .inbox.a .il{color:var(--a878);} .inbox.b .il{color:var(--a919);}
+  .inbox input{width:100%;border:none;background:none;font-family:var(--mono);font-weight:600;font-size:30px;color:var(--ink);padding:0;}
+  .inbox input:focus{outline:none;}
+  .inbox .iu{font-size:13px;color:var(--muted);margin-left:4px;}
+
+  .priceline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f0f4f9;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-top:13px;font-size:12.5px;color:var(--muted);}
+  .priceline label{display:flex;align-items:center;gap:5px;color:var(--ink2);}
+  .priceline input{width:62px;border:1px solid var(--line2);border-radius:7px;padding:5px 7px;font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--card);}
+  .priceline input:focus{outline:none;border-color:var(--a878);}
+
+  .costrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px;}
+  .costrow .c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center;}
+  .costrow .cv{font-family:var(--mono);font-weight:600;font-size:19px;color:var(--ink);}
+  .costrow .cl{font-size:11px;color:var(--muted);margin-top:3px;}
+
+  .scen{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 1px 3px rgba(18,53,92,.04);}
+  .scard .st{font-family:var(--serif);font-weight:700;font-size:14px;flex:0 0 92px;color:var(--ink);}
+  .scard .sv{flex:1;display:flex;gap:18px;flex-wrap:wrap;}
+  .scard .sv .one{font-size:13px;color:var(--ink2);}
+  .scard .sv .one b{font-family:var(--mono);font-size:20px;color:var(--ink);font-weight:600;}
+  .scard .sv .one.a b{color:var(--a878);} .scard .sv .one.b b{color:var(--a919);}
+  .scard .sc{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right;flex:0 0 auto;}
+
+  .targetbox{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .targetbox label{font-size:14px;color:var(--ink2);font-weight:700;}
+  .targetbox input{border:1.5px solid var(--line2);border-radius:9px;padding:9px 12px;font-family:var(--mono);font-weight:600;font-size:22px;color:var(--ink);width:160px;background:var(--card);}
+  .targetbox input:focus{outline:none;border-color:var(--a878);}
+  .targetbox .qk{display:flex;gap:6px;}
+  .targetbox .qk button{border:1px solid var(--line2);background:#f0f4f9;border-radius:8px;padding:6px 10px;font-size:12px;color:var(--ink2);cursor:pointer;font-family:var(--sans);}
+
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted);line-height:1.75;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="tag">在別人恐懼時貪婪的小散戶</div>
+      <div class="me">Annie Hsu 馨製作</div>
+      <span class="linebadge">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M12 3.2C6.6 3.2 2.2 6.74 2.2 11.08c0 3.9 3.5 7.16 8.22 7.78.32.07.76.21.87.48.1.25.07.62.03.87l-.14.84c-.04.25-.2.97.85.53 1.05-.44 5.64-3.32 7.7-5.68 1.42-1.56 2.05-3.14 2.05-4.82C21.78 6.74 17.4 3.2 12 3.2z"/></svg>
+        <span class="lb">LINE</span><span class="sep"></span><span class="id">kaoruhsu23</span>
+      </span>
+    </div>
+    <h1><span class="a">00878</span> 對 <span class="b">00919</span> 配息分析</h1>
+    <div class="sub">國泰永續高股息 ｜ 群益台灣精選高息 ｜ 兩檔皆季配</div>
+  </header>
+
+  <div class="tabs">
+    <button data-p="p1" class="on">版面一 · 比較</button>
+    <button data-p="p2">版面二 · 每次配息</button>
+    <button data-p="p3">版面三 · 股息試算</button>
+  </div>
+
+  <!-- ============ 版面一 ============ -->
+  <div class="panel on" id="p1">
+    <div class="sec">
+      <div class="sec-h">近三年平均每次配發（實際配息次數）</div>
+      <div class="heads">
+        <div class="head a"><span class="freq">季配</span>
+          <div class="code">00878</div><div class="nm">國泰永續高股息</div>
+          <div class="big">0.42<small> 元/次</small></div>
+          <div class="cap">近三年共 5.02 元 &divide; 12 次<br>年均約 1.67 元</div>
+        </div>
+        <div class="head b"><span class="freq">季配</span>
+          <div class="code">00919</div><div class="nm">群益台灣精選高息</div>
+          <div class="big">0.63<small> 元/次</small></div>
+          <div class="cap">近三年共 6.95 元 &divide; 11 次<br>（2023 僅配 3 次）年均約 2.32 元</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">近三年各年配息（元）</div>
+      <div class="legend"><span><i class="sw a"></i>00878</span><span><i class="sw b"></i>00919</span></div>
+      <div class="chart"><div class="bars" id="yearBars"></div></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">關鍵指標比較（玩股網排行頁 · 2026/06/05）</div>
+      <table>
+        <thead><tr><th>指標</th><th>00878</th><th>00919</th></tr></thead>
+        <tbody>
+          <tr><td>市價(元)</td><td>32.32</td><td>30.67</td></tr>
+          <tr><td>當日漲跌(%)</td><td>-1.10</td><td>+0.49</td></tr>
+          <tr><td>折溢價(%)</td><td>-0.58</td><td>+0.03</td></tr>
+          <tr><td>五日均量(張)</td><td>92,102</td><td><b style="color:var(--a919)">170,630</b></td></tr>
+          <tr><td>資產規模(億)</td><td><b style="color:var(--a878)">6,071</b></td><td>5,402</td></tr>
+          <tr><td>近四季殖利率(%)</td><td>5.82</td><td><b style="color:var(--a919)">9.33</b></td></tr>
+          <tr><td>年報酬率(含息)(%)</td><td><b style="color:var(--a878)">70.9</b></td><td>56.5</td></tr>
+          <tr><td>內扣費用(保管+管理)(%)</td><td><b style="color:var(--a878)">0.285</b></td><td>0.335</td></tr>
+          <tr><td>交易幣別</td><td>新臺幣</td><td>新臺幣</td></tr>
+          <tr><td>受益人數</td><td><b style="color:var(--a878)">1,584,543</b></td><td>1,286,521</td></tr>
+          <tr><td>成立年齡(年)</td><td><b style="color:var(--a878)">5.88</b></td><td>3.63</td></tr>
+        </tbody>
+      </table>
+      <div class="note" style="margin-top:12px"><ul>
+        <li><b>00878 更大、更穩、更老牌</b>：規模 6,071 億、受益人 158 萬、5.9 年都領先，且<b>內扣費用最低（0.285%）</b>。</li>
+        <li><span class="o">00919 殖利率高很多</span>（9.33% vs 5.82%），<b>五日均量也大近一倍</b>（17 萬 vs 9 萬張）。</li>
+        <li><b>關鍵反差</b>：殖利率較低的 00878，近一年<b>含息總報酬反而高出一截</b>（70.9% vs 56.5%）——再次印證「殖利率高 ≠ 賺最多」，要看含息報酬。</li>
+        <li>兩檔折溢價都貼近 0（00878 −0.58%、00919 +0.03%），正常。</li>
+        <li style="color:var(--muted)">對比 4/21：兩檔六週都大漲約 30%（00878 24.68→32.32、00919 23.64→30.67），含息報酬同步跳升（00878 35.5→70.9、00919 29.2→56.5）。</li>
+      </ul></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">前十大成分股 ｜ 粗體為兩檔重疊持股</div>
+      <div class="hold">
+        <div class="col a"><div class="ct">00878</div><div class="cc">前十大集中度 58.47%</div><ol id="h878"></ol></div>
+        <div class="col b"><div class="ct">00919</div><div class="cc">前十大集中度 71.05%</div><ol id="h919"></ol></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">重點觀察</div>
+      <div class="note"><ul>
+        <li><b>00919 配得多</b>：平均每次 0.63 vs 0.42 元，2025 殖利率約 11% vs 8%。</li>
+        <li><span class="o">但本質很像</span>：前十大有 <b>6 檔重疊</b>（中信金、國泰金、聯電、富邦金、華碩、廣達），都重押金融，<b>同存兩檔分散效果有限</b>。</li>
+        <li><b>集中度差很多</b>：00919 前十大佔 71%（含長榮、較集中），00878 佔 58%（多了聯發科、日月光，較分散）。</li>
+        <li><b>配息月份錯開</b>：00878 約 2/5/8/11 月，00919 約 3/6/9/12 月除息，合起來現金流月份較密。</li>
+        <li style="color:var(--muted)">兩檔配息來源<b>都可能含收益平準金</b>，不保證配息；配多不等於賺多，需看含息報酬與填息。</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <!-- ============ 版面二 ============ -->
+  <div class="panel" id="p2">
+    <div class="sec" style="margin-top:0">
+      <div class="picker" id="picker">
+        <button data-k="878" class="on"><div class="pc">00878</div><div class="pn">國泰永續高股息</div></button>
+        <button data-k="919"><div class="pc">00919</div><div class="pn">群益台灣精選高息</div></button>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-h">平均每次配發</div>
+      <div class="bigstat a" id="bigStat"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h">每一次配息（元）· 時間序</div>
+      <div class="tl"><div class="tl-bars" id="tlBars"></div></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h">逐次明細 · 含填息天數
+        <span style="float:right;text-transform:none;letter-spacing:0;font-family:var(--sans)">
+          <span class="fill f">&le;30天</span> <span class="fill m">31&ndash;150</span> <span class="fill s">&gt;150</span>
+        </span>
+      </div>
+      <table id="detailTbl"></table>
+    </div>
+    <div class="sec">
+      <div class="sec-h">前十大成分股</div>
+      <div class="col" id="holdBox" style="border-top-width:3px"></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h">填息與配息觀察</div>
+      <div class="note" id="obsNote"></div>
+    </div>
+  </div>
+
+  <!-- ============ 版面三 ============ -->
+  <div class="panel" id="p3">
+    <div class="sec" style="margin-top:0">
+      <div class="sec-h">輸入持有張數 · 自動算股息</div>
+      <div class="inrow">
+        <label class="inbox a"><span class="il">00878 張數</span><input id="n878" type="number" min="0" inputmode="numeric" value="10" /></label>
+        <label class="inbox b"><span class="il">00919 張數</span><input id="n919" type="number" min="0" inputmode="numeric" value="10" /></label>
+      </div>
+      <div class="bigstat a" id="incomeStat"></div>
+      <div class="priceline">
+        <span id="priceStatus">股價：從玩股網排行頁抓取中…</span>
+        <label>00878 <input id="p878" type="number" step="0.01" value="32.32" /></label>
+        <label>00919 <input id="p919" type="number" step="0.01" value="30.67" /></label>
+        <span id="costSummary" style="margin-left:auto"></span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">反推：年領目標需要幾張</div>
+      <div class="targetbox">
+        <label>目標年股息</label>
+        <input id="target" type="number" value="400000" /> <span style="color:var(--muted)">元</span>
+        <span class="qk">
+          <button data-v="200000">20萬</button>
+          <button data-v="400000">40萬</button>
+          <button data-v="600000">60萬</button>
+        </span>
+      </div>
+      <div class="scen" id="scen"></div>
+      <div class="sec-h" style="margin-top:18px">目標換算 · 平均現金流</div>
+      <div class="costrow" id="targetBreak"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h">試算說明</div>
+      <div class="note"><ul>
+        <li><b>計算基準</b>：最近一個完整年度（2025）每股配息 — 00878 <b>1.77 元</b>、00919 <b>2.52 元</b>；1 張＝1,000 股。</li>
+        <li>每季為「年配息 &divide; 4」的平均值，實際每季金額不同（見版面二）。</li>
+        <li><span class="o">2026 至今配息更高</span>（00878 已配 1.08、00919 已配 1.78 元），所以這裡用 2025 算是<b>偏保守</b>，實領可能更多。</li>
+        <li style="color:var(--muted)">提醒：單次配息達 2 萬元會被扣 <b>2.11% 二代健保補充保費</b>；年領 40 萬約被扣 8 千多元，實領略少於試算金額。</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <footer>
+    配息與填息：玩股網（逐次除息金額、填息天數）。成分股：投信官方（00878 國泰投信、00919 群益投信）整理，會定期調整（00919 每半年）。參考股價：國泰投信 2026/06/05 收盤。<br>
+    本頁僅供參考，不構成投資建議；過去配息與填息不代表未來表現。
+  </footer>
+</div>
+
+<script>
+  /* tabs */
+  document.querySelector('.tabs').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on');});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); document.getElementById(b.dataset.p).classList.add('on');
+  });
+
+  /* 版面一 各年配息 */
+  var Y=[{y:'2023',a:1.240,b:1.630},{y:'2024',a:2.010,b:2.800},{y:'2025',a:1.770,b:2.520},{y:'2026',a:1.080,b:1.780,ytd:true}];
+  var MAX=2.80,H=140;
+  document.getElementById('yearBars').innerHTML=Y.map(function(d){
+    return '<div class="grp"><div class="pair">'
+    +'<div class="bar a" style="height:'+Math.max(3,d.a/MAX*H)+'px"><span class="val">'+d.a.toFixed(2)+'</span></div>'
+    +'<div class="bar b" style="height:'+Math.max(3,d.b/MAX*H)+'px"><span class="val">'+d.b.toFixed(2)+'</span></div>'
+    +'</div><div class="yr">'+d.y+(d.ytd?'<small> 至今</small>':'')+'</div></div>';
+  }).join('');
+
+  var dup=['中信金','國泰金','聯電','富邦金','華碩','廣達'];
+  var h878=['中信金','聯電','廣達','國泰金','聯發科','富邦金','日月光投控','華碩','台股期貨','臻鼎-KY'];
+  var h919=['中信金','國泰金','聯電','富邦金','華碩','台新新光金','長榮','聯詠','廣達','台指期'];
+  function liItem(n){var d=dup.indexOf(n)>-1;return '<li'+(d?' class="dup"':'')+'>'+n+(d?'<span class="tag">重疊</span>':'')+'</li>';}
+  document.getElementById('h878').innerHTML=h878.map(liItem).join('');
+  document.getElementById('h919').innerHTML=h919.map(liItem).join('');
+
+  /* 版面二 */
+  var D878=[
+    [2021,'02/25',0.15,15],[2021,'05/18',0.25,2],[2021,'08/17',0.30,28],[2021,'11/16',0.28,31],
+    [2022,'02/22',0.30,2],[2022,'05/18',0.32,15],[2022,'08/16',0.28,2],[2022,'11/16',0.28,76],
+    [2023,'02/16',0.27,8],[2023,'05/17',0.27,3],[2023,'08/16',0.35,133],[2023,'11/16',0.35,28],
+    [2024,'02/27',0.40,3],[2024,'05/17',0.51,34],[2024,'08/16',0.55,68],[2024,'11/18',0.55,92],
+    [2025,'02/20',0.50,338],[2025,'05/19',0.47,81],[2025,'08/18',0.40,33],[2025,'11/18',0.40,17],
+    [2026,'02/26',0.42,24],[2026,'05/19',0.66,null]
+  ];
+  var D919=[
+    [2023,'06/16',0.54,33],[2023,'09/18',0.54,78],[2023,'12/18',0.55,65],
+    [2024,'03/18',0.66,2],[2024,'06/24',0.70,null],[2024,'09/23',0.72,null],[2024,'12/20',0.72,67],
+    [2025,'03/18',0.72,308],[2025,'06/17',0.72,189],[2025,'09/16',0.54,80],[2025,'12/16',0.54,4],
+    [2026,'03/17',0.78,37],[2026,'06/16',1.00,null]
+  ];
+  var META={
+    '878':{cls:'a',code:'00878',name:'國泰永續高股息',data:D878,hold:h878,conc:'58.47%',
+      avg:'0.36',span:'2021–2025 共 20 次、合計 7.18 元',ymean:'1.44',total:'7.18',cnt:'20 次',
+      note:'<ul><li><b>配息逐年墊高</b>：從 2021 的 0.15～0.30 元，一路升到 2024–25 的 0.40～0.66 元，趨勢穩定向上。</li>'
+        +'<li><b>多數很快填息</b>：大部分配息在 1～3 個月內完成填息。</li>'
+        +'<li><span class="o">最久一次</span>：<b>2025/02 配 0.50 元花了 338 天</b>才填息——除息點接近高檔後遇回檔。</li>'
+        +'<li style="color:var(--muted)">配息來源可能含收益平準金，不保證未來配發。</li></ul>'},
+    '919':{cls:'b',code:'00919',name:'群益台灣精選高息',data:D919,hold:h919,conc:'71.05%',
+      avg:'0.63',span:'2023 上市，僅 3 年共 11 次、合計 6.95 元',ymean:'2.32',total:'6.95',cnt:'11 次',
+      note:'<ul><li><b>起點就高、但波動大</b>：在 0.54～0.78 元之間上下，2025 下半年從 0.72 降到 0.54，2026 又跳到 0.78、1.00 元。</li>'
+        +'<li><b>多數很快填息</b>：但 <span class="o">2025/03 配 0.72 元花了 308 天</span>、6 月那次 189 天，都是高檔除息遇回檔。</li>'
+        +'<li><b>資料較短</b>：2023 才上市，沒有滿五年紀錄，2023 全年只配 3 次。</li>'
+        +'<li style="color:var(--muted)">配息來源可能含收益平準金，不保證未來配發。</li></ul>'}
+  };
+  function fillCell(days){ if(days==null) return '<span class="fill na">—</span>';
+    var c=days<=30?'f':(days<=150?'m':'s'); return '<span class="fill '+c+'">'+days+'天</span>'; }
+  function renderP2(key){
+    var m=META[key];
+    var bs=document.getElementById('bigStat'); bs.className='bigstat '+m.cls;
+    bs.innerHTML='<div class="num">'+m.avg+'<span class="u">元/次</span></div><div class="cap">'+m.span+'</div>'
+      +'<div class="mini"><div><div class="mv">'+m.ymean+'</div><div class="ml">年均配息(元)</div></div>'
+      +'<div><div class="mv">'+m.total+'</div><div class="ml">期間合計(元)</div></div>'
+      +'<div><div class="mv">'+m.cnt+'</div><div class="ml">配息次數</div></div></div>';
+    var mx=Math.max.apply(null,m.data.map(function(d){return d[2];}));
+    document.getElementById('tlBars').innerHTML=m.data.map(function(d){
+      return '<div class="q '+m.cls+'"><span class="qv">'+d[2].toFixed(2)+'</span>'
+        +'<div class="qb" style="height:'+Math.max(3,d[2]/mx*108)+'px"></div>'
+        +'<span class="ql">'+(d[0]%100)+'<br>'+d[1].slice(0,2)+'月</span></div>'; }).join('');
+    var byYear={}; m.data.forEach(function(d){(byYear[d[0]]=byYear[d[0]]||[]).push(d);});
+    var html='<thead><tr><th>'+m.code+' 除息日</th><th>配息</th><th>填息</th></tr></thead><tbody>';
+    Object.keys(byYear).forEach(function(y){ var list=byYear[y],s=0;
+      list.forEach(function(d){ s+=d[2]; html+='<tr><td>'+y+'/'+d[1]+'</td><td>'+d[2].toFixed(2)+'</td><td>'+fillCell(d[3])+'</td></tr>'; });
+      html+='<tr class="yr-sum"><td>'+y+' 年合計（'+list.length+' 次）</td><td>'+s.toFixed(2)+'</td><td></td></tr>'; });
+    html+='</tbody>'; document.getElementById('detailTbl').innerHTML=html;
+    var hb=document.getElementById('holdBox'); hb.className='col '+m.cls;
+    hb.innerHTML='<div class="ct">'+m.code+'</div><div class="cc">前十大集中度 '+m.conc+'（粗體＝與另一檔重疊）</div><ol>'+m.hold.map(liItem).join('')+'</ol>';
+    var on=document.getElementById('obsNote'); on.innerHTML=m.note; on.style.borderLeftColor=key==='878'?'var(--a878)':'var(--a919)';
+  }
+  document.getElementById('picker').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    document.querySelectorAll('#picker button').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on'); renderP2(b.dataset.k);
+  });
+  renderP2('878');
+
+  /* ====== 版面三 試算 ====== */
+  var DPS={a:1.77,b:2.52};          // 每股年配息 (2025)
+  var LOT=1000;
+  function fmt(n){ return Math.round(n).toLocaleString('en-US'); }
+  function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
+
+  function calcIncome(){
+    var n8=num('n878'), n9=num('n919');
+    var y8=n8*LOT*DPS.a, y9=n9*LOT*DPS.b, yTot=y8+y9;
+    var st=document.getElementById('incomeStat');
+    st.innerHTML='<div class="num">'+fmt(yTot)+'<span class="u">元/年</span></div>'
+      +'<div class="cap">每年領（合計） · 每季約 '+fmt(yTot/4)+' 元</div>'
+      +'<div class="mini">'
+      +'<div><div class="mv" style="color:var(--a878)">'+fmt(y8)+'</div><div class="ml">00878 年領(元)</div></div>'
+      +'<div><div class="mv" style="color:var(--a919)">'+fmt(y9)+'</div><div class="ml">00919 年領(元)</div></div>'
+      +'<div><div class="mv">'+fmt(yTot/4)+'</div><div class="ml">每季約(元)</div></div>'
+      +'</div>';
+    var cost=n8*LOT*num('p878')+n9*LOT*num('p919');
+    document.getElementById('costSummary').innerHTML='約略投入成本 <b style="color:var(--ink);font-family:var(--mono)">'+fmt(cost)+'</b> 元';
+  }
+
+  function calcTarget(){
+    var t=num('target'); if(t<=0)t=0;
+    var p8=num('p878'), p9=num('p919');
+    function lots(perLotYr){ return Math.ceil(t/perLotYr); }
+    var perLot8=LOT*DPS.a, perLot9=LOT*DPS.b;
+    var allA=lots(perLot8), allB=lots(perLot9);
+    var halfA=Math.ceil((t/2)/perLot8), halfB=Math.ceil((t/2)/perLot9);
+    function card(title, a, b){
+      var cost=(a*LOT*p8)+(b*LOT*p9);
+      var av = a>0?'<span class="one a"><b>'+a+'</b> 張 00878</span>':'';
+      var bv = b>0?'<span class="one b"><b>'+b+'</b> 張 00919</span>':'';
+      return '<div class="scard"><div class="st">'+title+'</div><div class="sv">'+av+bv+'</div>'
+        +'<div class="sc">約 '+fmt(cost)+' 元</div></div>';
+    }
+    document.getElementById('scen').innerHTML=
+      card('全買 00878', allA, 0)
+      + card('全買 00919', 0, allB)
+      + card('各半 50:50', halfA, halfB);
+    document.getElementById('targetBreak').innerHTML=
+      '<div class="c"><div class="cv">'+fmt(t)+'</div><div class="cl">目標年領(元)</div></div>'
+      +'<div class="c"><div class="cv">'+fmt(t/4)+'</div><div class="cl">每季平均(元)</div></div>'
+      +'<div class="c"><div class="cv">'+fmt(t/12)+'</div><div class="cl">每月平均(元)</div></div>';
+  }
+
+  function recalc(){ calcIncome(); calcTarget(); }
+  ['n878','n919','p878','p919','target'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', recalc);
+  });
+  document.querySelectorAll('.targetbox .qk button').forEach(function(b){
+    b.addEventListener('click',function(){ document.getElementById('target').value=b.dataset.v; recalc(); });
+  });
+  recalc();
+
+  /* 自動抓 wantgoo 排行頁的「市價」（公用代理繞過 CORS）；失敗則沿用手動預設值 */
+  function parsePriceFromRank(html, code){
+    var i = html.indexOf('/stock/etf/'+code+'"');
+    if(i<0) i = html.indexOf('/stock/etf/'+code+'/');
+    if(i<0) return null;
+    var rowStart = html.lastIndexOf('<tr', i);
+    var rowEnd = html.indexOf('</tr>', i);
+    var row = html.slice(rowStart<0?i:rowStart, rowEnd<0?i+1500:rowEnd);
+    var cells=[], re=/<td[^>]*>([\s\S]*?)<\/td>/gi, m;
+    while((m=re.exec(row))!==null){
+      cells.push(m[1].replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim());
+    }
+    // 市價 = 代碼、名稱之後第一個含小數點的數字
+    for(var j=0;j<cells.length;j++){
+      if(/^\d+\.\d+$/.test(cells[j])) return parseFloat(cells[j]);
+    }
+    return null;
+  }
+  function fetchPrices(){
+    var st=document.getElementById('priceStatus');
+    var page='https://www.wantgoo.com/stock/etf/ranking/volume';
+    var url='https://api.allorigins.win/raw?url='+encodeURIComponent(page);
+    fetch(url).then(function(r){return r.text();}).then(function(html){
+      var p8=parsePriceFromRank(html,'00878'), p9=parsePriceFromRank(html,'00919');
+      var ok=false;
+      if(p8){document.getElementById('p878').value=p8.toFixed(2);ok=true;}
+      if(p9){document.getElementById('p919').value=p9.toFixed(2);ok=true;}
+      if(ok){ st.innerHTML='股價：<b style="color:var(--green)">已從玩股網排行頁更新</b>（可手動改）'; recalc(); }
+      else { st.innerHTML='股價：<span style="color:var(--amber)">排行頁解析無結果</span>，使用預設值（可手動改）'; }
+    }).catch(function(){
+      st.innerHTML='股價：<span style="color:var(--red)">自動抓取失敗（預覽框會被擋，請下載後用瀏覽器開）</span>，使用預設值';
+    });
+  }
+  fetchPrices();
+</script>
+</body>
+</html>
