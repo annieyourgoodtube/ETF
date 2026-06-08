@@ -29,6 +29,15 @@
   .linebadge .lb{font-weight:800;letter-spacing:1px;}
   .linebadge .id{font-weight:700;opacity:.97;}
   .linebadge .sep{width:1px;height:14px;background:rgba(255,255,255,.5);}
+  .merow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .refbtn{display:inline-flex;align-items:center;gap:6px;background:#2e9e6b;color:#fff;border:none;border-radius:10px;padding:8px 13px;font-family:var(--sans);font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 2px 6px rgba(46,158,107,.34);transition:transform .12s,opacity .12s;}
+  .refbtn:active{transform:translateY(1px);}
+  .refbtn[disabled]{opacity:.6;cursor:default;}
+  .refbtn svg{width:17px;height:17px;flex:none;}
+  .refbtn.spin svg{animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .topprice{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink2);margin-top:6px;}
+  .topprice b{font-weight:800;color:var(--ink);}
   h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,7.5vw,52px);line-height:1.12;letter-spacing:-.5px;}
   h1 .a{color:var(--a878);} h1 .b{color:var(--a919);}
   .sub{margin-top:8px;font-size:clamp(15px,3.6vw,24px);color:var(--muted);line-height:1.45;}
@@ -172,11 +181,18 @@
   <header>
     <div class="brand">
       <div class="tag">在別人恐懼時貪婪的小散戶</div>
-      <div class="me">Annie Hsu 馨製作</div>
+      <div class="merow">
+        <div class="me">Annie Hsu 馨製作</div>
+        <button id="refreshPrice" class="refbtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          更新即時股價
+        </button>
+      </div>
       <span class="linebadge">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M12 3.2C6.6 3.2 2.2 6.74 2.2 11.08c0 3.9 3.5 7.16 8.22 7.78.32.07.76.21.87.48.1.25.07.62.03.87l-.14.84c-.04.25-.2.97.85.53 1.05-.44 5.64-3.32 7.7-5.68 1.42-1.56 2.05-3.14 2.05-4.82C21.78 6.74 17.4 3.2 12 3.2z"/></svg>
         <span class="lb">LINE</span><span class="sep"></span><span class="id">kaoruhsu23</span>
       </span>
+      <div id="topPrice" class="topprice"></div>
     </div>
     <h1><span class="a">00878</span> 對 <span class="b">00919</span> 配息分析</h1>
     <div class="sub">國泰永續高股息 ｜ 群益台灣精選高息 ｜ 兩檔皆季配</div>
@@ -338,8 +354,8 @@
   </div>
 
   <footer>
-    配息與填息：玩股網（逐次除息金額、填息天數）。成分股：投信官方（00878 國泰投信、00919 群益投信）整理，會定期調整（00919 每半年）。參考股價：國泰投信 2026/06/05 收盤。<br>
-    本頁僅供參考，不構成投資建議；過去配息與填息不代表未來表現。
+    配息與填息：玩股網（逐次除息金額、填息天數）。成分股：投信官方（00878 國泰投信、00919 群益投信）整理，會定期調整（00919 每半年）。參考股價：玩股網，按上方「更新即時股價」可隨時更新。<br>
+    本頁僅供參考，僅屬於個人投資計算；過去配息與填息不代表未來表現。
   </footer>
 </div>
 
@@ -503,19 +519,32 @@
   }
   function fetchPrices(){
     var st=document.getElementById('priceStatus');
+    var tp=document.getElementById('topPrice');
     var page='https://www.wantgoo.com/stock/etf/ranking/volume';
     var url='https://api.allorigins.win/raw?url='+encodeURIComponent(page);
-    fetch(url).then(function(r){return r.text();}).then(function(html){
+    return fetch(url).then(function(r){return r.text();}).then(function(html){
       var p8=parsePriceFromRank(html,'00878'), p9=parsePriceFromRank(html,'00919');
       var ok=false;
       if(p8){document.getElementById('p878').value=p8.toFixed(2);ok=true;}
       if(p9){document.getElementById('p919').value=p9.toFixed(2);ok=true;}
-      if(ok){ st.innerHTML='股價：<b style="color:var(--green)">已從玩股網排行頁更新</b>（可手動改）'; recalc(); }
-      else { st.innerHTML='股價：<span style="color:var(--amber)">排行頁解析無結果</span>，使用預設值（可手動改）'; }
+      if(ok){
+        st.innerHTML='股價：<b style="color:var(--green)">已從玩股網排行頁更新</b>（可手動改）';
+        if(tp) tp.innerHTML='00878 <b>'+(p8?p8.toFixed(2):'—')+'</b> ｜ 00919 <b>'+(p9?p9.toFixed(2):'—')+'</b> · 已更新';
+        recalc();
+      } else {
+        st.innerHTML='股價：<span style="color:var(--amber)">排行頁解析無結果</span>，使用預設值（可手動改）';
+        if(tp) tp.textContent='解析無結果，沿用預設值';
+      }
     }).catch(function(){
       st.innerHTML='股價：<span style="color:var(--red)">自動抓取失敗（預覽框會被擋，請下載後用瀏覽器開）</span>，使用預設值';
+      if(tp) tp.innerHTML='<span style="color:var(--red)">抓取失敗</span>，請下載後用瀏覽器開';
     });
   }
+  document.getElementById('refreshPrice').addEventListener('click',function(){
+    var b=this; b.disabled=true; b.classList.add('spin');
+    var tp=document.getElementById('topPrice'); if(tp) tp.textContent='更新中…';
+    fetchPrices().then(function(){ b.disabled=false; b.classList.remove('spin'); });
+  });
   fetchPrices();
 </script>
 </body>
