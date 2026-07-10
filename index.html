@@ -219,6 +219,16 @@
       </div>
       <div class="cap2" style="margin-top:8px">粗體＝三檔共同持有（聯電、國泰金、華碩）。成分股定期調整（00918、00888 每半年），實際以投信公告為準。</div>
     </div>
+
+    <div class="sec">
+      <div class="sec-h">基金經理人</div>
+      <div class="hold">
+        <div class="col a"><div class="ct">00918</div><div class="cc">大華銀投信</div><div style="font-size:21px;font-weight:800;color:var(--c918);margin-top:5px">郭修誠</div></div>
+        <div class="col b"><div class="ct">00919</div><div class="cc">群益投信</div><div style="font-size:21px;font-weight:800;color:var(--c919);margin-top:5px">謝明志</div></div>
+        <div class="col c"><div class="ct">00888</div><div class="cc">永豐投信</div><div style="font-size:14px;font-weight:700;color:var(--muted);margin-top:8px;line-height:1.35">待查證<br>以公開資訊觀測站為準</div></div>
+      </div>
+      <div class="cap2" style="margin-top:8px">資料來源：證交所 e添富（資料日 2026/07/09）。經理人變動不頻繁、且無公開即時 API，無法像股價那樣即時自動更新；最新請查 公開資訊觀測站（mops.twse.com.tw）或各投信官網，換人時我再更新。</div>
+    </div>
   </div>
 
   <!-- ===== 版面二 ===== -->
@@ -252,6 +262,9 @@
         <div class="inbox b"><span class="il">00919</span><input id="n919" type="number" min="0" value="0" /></div>
         <div class="inbox c"><span class="il">00888</span><input id="n888" type="number" min="0" value="0" /></div>
       </div>
+      <div class="sec-h" style="margin-top:14px">投入成本（即時）</div>
+      <div class="incard"><div class="row"><span class="lab">投入總成本</span><span class="amt" id="costTotal">—</span></div></div>
+      <div class="costrow" id="costBreak" style="margin-bottom:14px"></div>
       <div class="priceline">
         <span id="priceStatus">股價：從玩股網排行頁抓取中…</span>
         <label>00918 <input id="p918" type="number" step="0.01" value="30.94" /></label>
@@ -273,6 +286,7 @@
         <div class="tin"><span style="font-size:13px;color:var(--ink2)">目標年領</span><input id="target" type="number" value="400000" /><span style="font-size:13px;color:var(--muted)">元</span></div>
         <div class="qk"><button data-v="200000">20萬</button><button data-v="400000">40萬</button><button data-v="600000">60萬</button></div>
         <div class="scen" id="scen"></div>
+        <div id="minCost" style="margin-top:12px;text-align:center;font-size:14px;color:var(--ink2);line-height:1.6"></div>
       </div>
       <div class="sec-h" style="margin-top:16px">目標換算 · 平均現金流</div>
       <div class="costrow" id="targetBreak"></div>
@@ -437,13 +451,33 @@
       +'<div class="c"><div class="cv" style="color:var(--c888)">'+money(i888)+'</div><div class="cl">00888 年配</div></div>';
     var cost=n918*1000*val('p918')+n919*1000*val('p919')+n888*1000*val('p888');
     document.getElementById('costSummary').innerHTML= cost>0? '投入成本約 <b style="color:var(--ink)">'+money(cost)+'</b>':'';
+    var c918=n918*1000*val('p918'), c919=n919*1000*val('p919'), c888=n888*1000*val('p888');
+    document.getElementById('costTotal').textContent=money(c918+c919+c888);
+    document.getElementById('costBreak').innerHTML=
+      '<div class="c"><div class="cv" style="color:var(--c918)">'+money(c918)+'</div><div class="cl">00918 成本</div></div>'
+      +'<div class="c"><div class="cv" style="color:var(--c919)">'+money(c919)+'</div><div class="cl">00919 成本</div></div>'
+      +'<div class="c"><div class="cv" style="color:var(--c888)">'+money(c888)+'</div><div class="cl">00888 成本</div></div>';
   }
   function calcTarget(){
     var t=Math.max(0,parseFloat(document.getElementById('target').value)||0);
-    function sheets(div){ return Math.ceil(t/(1000*div)); }
-    function card(title,cls,n){ return '<div class="scard"><div class="st">'+title+'</div><div class="sv"><div class="one '+cls+'"><b>'+nf(n)+'</b> 張</div></div></div>'; }
-    document.getElementById('scen').innerHTML=
-      card('全買 00918','a',sheets(DIV['918']))+card('全買 00919','b',sheets(DIV['919']))+card('全買 00888','c',sheets(DIV['888']));
+    var opts=[
+      {k:'00918',cls:'a',div:DIV['918'],price:val('p918'),label:'全買 00918'},
+      {k:'00919',cls:'b',div:DIV['919'],price:val('p919'),label:'全買 00919'},
+      {k:'00888',cls:'c',div:DIV['888'],price:val('p888'),label:'全買 00888'}
+    ];
+    opts.forEach(function(o){ o.sheets=t>0?Math.ceil(t/(1000*o.div)):0; o.cost=o.sheets*1000*o.price; });
+    document.getElementById('scen').innerHTML=opts.map(function(o){
+      return '<div class="scard"><div class="st">'+o.label+'</div><div class="sv">'
+        +'<div class="one '+o.cls+'"><b>'+nf(o.sheets)+'</b> 張</div>'
+        +'<div class="one" style="margin-top:5px;font-size:11px;color:var(--muted)">成本約<br><b style="font-size:14px;color:var(--ink)">'+money(o.cost)+'</b></div>'
+        +'</div></div>';
+    }).join('');
+    var valid=opts.filter(function(o){return o.price>0 && t>0;});
+    var minEl=document.getElementById('minCost');
+    if(valid.length){
+      var m=valid.reduce(function(a,b){return b.cost<a.cost?b:a;});
+      minEl.innerHTML='要年領 <b style="color:var(--ink)">'+money(t)+'</b>，<b style="color:var(--c888)">至少約需投入 '+money(m.cost)+'</b>（買殖利率最高的 <b>'+m.k+'</b> 最省，需 '+nf(m.sheets)+' 張）';
+    } else { minEl.textContent=''; }
     document.getElementById('targetBreak').innerHTML=
       '<div class="c"><div class="cv">'+money(t)+'</div><div class="cl">目標年領</div></div>'
       +'<div class="c"><div class="cv">'+money(t/4)+'</div><div class="cl">每季平均</div></div>'
